@@ -1,10 +1,10 @@
-<div align="center">
+# RelateHandoff
 
-<h1>RelateHandoff</h1>
-<p><strong>One context. Every agent.</strong></p>
-<p>Local-first agent handoff and provenance graph over real Relate, Git, and read-only MCP.</p>
+**One Context. Every Agent.**
 
-<p>
+Local-first agent handoff and provenance graph over real Relate, Git, and read-only MCP.
+
+<p align="center">
   <img src="https://img.shields.io/badge/Mode-Local--Only-22C6F0?style=flat-square&labelColor=161B22" alt="Mode: Local-Only" />
   <img src="https://img.shields.io/badge/Relate-v1.0.1-22C6F0?style=flat-square&labelColor=161B22" alt="Relate CLI v1.0.1" />
   <img src="https://img.shields.io/badge/macOS_ARM64-53%2F53_PASS-22C6F0?style=flat-square&labelColor=161B22" alt="macOS ARM64 Tests: 53/53 PASS" />
@@ -12,14 +12,15 @@
   <img src="https://img.shields.io/badge/Hosted_RH--P5-ON_HOLD-E5534B?style=flat-square&labelColor=161B22" alt="Hosted RH-P5: ON HOLD" />
 </p>
 
-<p>
+<p align="center">
   <a href="#animated-demo"><strong>Animated Demo</strong></a> ·
+  <a href="#use-case"><strong>Use case</strong></a> ·
+  <a href="#how-it-uses-relate"><strong>How it uses Relate</strong></a> ·
   <a href="#architecture"><strong>Architecture</strong></a> ·
-  <a href="#quickstart"><strong>Quickstart</strong></a> ·
-  <a href="#compatibility"><strong>Installation &amp; Compatibility</strong></a>
+  <a href="#setup-and-run"><strong>Setup and run</strong></a> ·
+  <a href="#where-the-data-lives"><strong>Where the data lives</strong></a> ·
+  <a href="#compatibility"><strong>Compatibility</strong></a>
 </p>
-
-</div>
 
 RelateHandoff gives AI coding agents structured, repo-scoped memory across tool switches and Git commits without cloud infrastructure or write-capable MCP access. A validated recorder writes typed provenance into a local **Relate directory store**; receiving agents inspect bounded history through **read-only MCP (`relate serve --mcp stdio --read-only`)**, while **Git `HEAD` and local test execution remain authoritative**.
 
@@ -37,7 +38,9 @@ RelateHandoff gives AI coding agents structured, repo-scoped memory across tool 
 
 ---
 
-## Why It Matters
+## Use case
+
+When software work moves across sessions or AI coding assistants (such as Codex CLI, Claude Code, or Gemini CLI), architectural rationale, touched files, pending next actions, and whether tests were genuinely executed on the current commit are routinely lost in disconnected chat logs. RelateHandoff solves this by anchoring each bounded `Task` in a typed graph linking `Repository -> Task <- Handoff -> Commit`, `Agent`, `Decision`, `Evidence`, `Artifact`, and immutable `[:SUPERSEDES]` relationships, while verifying freshness directly against Git `HEAD`.
 
 | Failure Mode Without RelateHandoff | How RelateHandoff Solves It Locally |
 | :--- | :--- |
@@ -48,10 +51,16 @@ RelateHandoff gives AI coding agents structured, repo-scoped memory across tool 
 
 ---
 
-## How It Works
+## How it uses Relate
 
+- **Mode:** Directory.
+- **Why this mode:** Persistent local-first graph storage preserves agent handoffs, decisions, Git commits, and execution evidence across sessions and process restarts without requiring hosted database services.
+- **What the graph models:** Repository, Task, Handoff, Agent, Commit, Decision, Evidence, and Artifact relationships, including immutable SUPERSEDES links.
+  - Note: Committed fixture [`examples/example-store/`](examples/example-store/) contains one synthetic handoff (`RH-P1-EXAMPLE-1`) using `OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, and `AT_COMMIT` edges; immutable `SUPERSEDES` links are exercised by `npm run demo` and the automated test suite (`test/lifecycle.test.mjs`).
+
+**Technical design & security boundaries:**
 - **Persistent local directory store:** Stored locally on disk (`examples/example-store/` is the committed synthetic fixture) — zero hosted servers, accounts, or network dependencies.
-- **Typed provenance graph:** Connects `Repository -> Task <- Handoff -> Commit` with `Agent`, `Decision`, `Evidence`, `Artifact`, and immutable `[:SUPERSEDES]` edges inside a `MAX_DETAIL_ROWS = 100` parameterized Cypher bound.
+- **Bounded provenance queries:** Connects `Repository -> Task <- Handoff -> Commit` with `Agent`, `Decision`, `Evidence`, `Artifact`, and immutable `[:SUPERSEDES]` edges inside a `MAX_DETAIL_ROWS = 100` parameterized Cypher bound.
 - **Strict writer / read-only reader separation:** `relatehandoff record` validates schemas, repo/commit identity, relative artifact paths, and secret patterns before writing. `relatehandoff resume`, `relatehandoff list`, and external MCP hosts query over `relate serve --mcp stdio --read-only`, where `write_cypher` and non-`MATCH` Cypher writes are refused.
 - **Short-lived CLI reads vs. external MCP hosts:** `relatehandoff resume` and `relatehandoff list` spawn a fresh short-lived read-only MCP server per command so new commits/handoffs appear immediately; persistent external MCP hosts hold an open-time snapshot and should be restarted after external writes ([`docs/LOCAL-MCP-INTEGRATION.md`](docs/LOCAL-MCP-INTEGRATION.md)).
 
@@ -116,9 +125,9 @@ flowchart TD
 
 ---
 
-## Quickstart
+## Setup and run
 
-**Pinned baseline:** Node.js **24 LTS** (minimum `>= 20`, tested on `24 LTS` / `26.7.0`), Python **3.11+**, Git **2.30+**, npm `@relate/relate@1.0.1`, and separate **Relate CLI `v1.0.1`** (not installed by `npm ci` — get [official `v1.0.1` release artifacts](https://github.com/relatedb/relate/releases/tag/v1.0.1) and follow [Relate install docs](https://relatedb.ai/docs/get-started/install/)). Set `RELATE_BIN` if `relate` lives outside `PATH`.
+**Pinned baseline:** Node.js **24 LTS** (minimum `>= 20`, tested on `24 LTS` / `26.7.0`), Python **3.11+**, Git **2.30+**, npm `@relate/relate@1.0.1`, and separate **Relate CLI `v1.0.1`** (not installed by `npm ci` — get [official `v1.0.1` release artifacts](https://github.com/relatedb/relate/releases/tag/v1.0.1) and follow [Relate install docs](https://relatedb.ai/docs/get-started/install/)). Set `RELATE_BIN` if `relate` lives outside `PATH`. RelateHandoff requires **no LLM API key** for its core local CLI, Relate store, or read-only MCP server (external AI coding agents use their own separately configured authentication).
 
 ```bash
 git clone https://github.com/mrdzyn/relatehandoff.git
@@ -133,8 +142,10 @@ node src/cli.mjs resume --store examples/example-store --repo . --repo-id mrdzyn
 node src/cli.mjs list --store examples/example-store --repo . --repo-id mrdzyn/relatehandoff --format markdown
 ```
 
-- `doctor` checks Node, `PATH`, Git, repository identity/worktree, `Relate v1.0.1`, and `examples/example-store` (`initialize` + `tools/list` read-only MCP probe) without mutating Git or the store.
-- `resume` / `list` on `examples/example-store/` inspect the committed synthetic fixture (expected `STALE` / `SELF_ASSERTED` at newer `HEAD`).
+**Expected first results:**
+- `doctor`: reports **6/6** passing read-only checks (Node, `PATH`, Git, repository identity/worktree, `Relate v1.0.1`, and `examples/example-store/` read-only MCP `initialize` + `tools/list` probe) without mutating Git or the store.
+- `test:security` / `RELATE_REQUIRE_CLI=1 npm test` / `npm run demo`: executes **5/5** security tests, **53/53** live Relate tests (`0` skipped on macOS ARM64), and the self-contained end-to-end demo (`VERIFIED`, `STALE`, `UNVERIFIED`, `BLOCKED`, and MCP write refusal).
+- `resume` / `list`: retrieves synthetic handoff `RH-P1-EXAMPLE-1` from `examples/example-store/` over a fresh read-only MCP process (expected `STALE` / `SELF_ASSERTED` at newer `HEAD`).
 
 <details>
 <summary><strong>Simulated Multi-Agent CLI Workflow (copy-paste scratch workspace in <code>/tmp</code>)</strong></summary>
@@ -234,6 +245,23 @@ rm -rf "$TMP_CLONE"
 
 ---
 
+## Where the data lives
+
+The committed persistent Relate directory store lives at **[`examples/example-store/`](examples/example-store/)** (`manifest.json`, Parquet `nodes/` and `relationships/` parts, WAL `wal/00000002.log`, and `.cypherlite/schema/schema.cypher`).
+
+- **Committed synthetic fixture only:** [`examples/example-store/`](examples/example-store/) is a sanitized, synthetic Relate `v1.0.1` directory store whose content (handoff `RH-P1-EXAMPLE-1`, task `RH-P1`, `codex-writer -> claude-reviewer`, `10` nodes, and `10` relationships across `OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, and `AT_COMMIT`) can be regenerated from [`examples/synthetic_handoff.json`](examples/synthetic_handoff.json) via `npm run generate:example`. Regeneration reproduces content rather than byte-identical output and deletes/rewrites tracked store files (changing Parquet filenames and `manifest.json`, leaving the Git worktree dirty until restored). Immutable `SUPERSEDES` edges are not present in this single-handoff fixture and are demonstrated in `npm run demo` and `test/lifecycle.test.mjs`.
+- **Retrieve via read-only MCP across fresh processes:** Judges can inspect the saved graph across independent read-only `relate serve --mcp stdio --database examples/example-store --read-only` processes without mutating any file on disk:
+
+```bash
+node src/cli.mjs resume --store examples/example-store --repo . --repo-id mrdzyn/relatehandoff --task RH-P1 --format markdown
+node src/cli.mjs list --store examples/example-store --repo . --repo-id mrdzyn/relatehandoff --format markdown
+```
+
+You can also connect an MCP client directly via `relate serve --mcp stdio --database examples/example-store --read-only` (only `get_schema` and `read_cypher` are exposed; see [`docs/JUDGE-WALKTHROUGH.md`](docs/JUDGE-WALKTHROUGH.md) for Cypher examples).
+- **Private live stores stay outside Git:** Committed synthetic fixtures in [`examples/example-store/`](examples/example-store/) are strictly separate from real workstation/live stores. Never commit real credentials, private transcripts, customer datasets, or private live stores into this repository.
+
+---
+
 ## CLI Reference
 
 | Command | Purpose | Key Flags |
@@ -254,7 +282,7 @@ RelateHandoff strictly separates real workstation observations from repeatable s
 | Evidence Class | Artifact / Reference | Status & Scope |
 | :--- | :--- | :--- |
 | **Owner-reported real Codex -> Claude handoff** | [`docs/RH-P2-REAL-AGENT-PROOF.md`](docs/RH-P2-REAL-AGENT-PROOF.md) | `OWNER-REPORTED` on macOS ARM64 with real `Relate v1.0.1` + read-only MCP (`RH-P2-CODEX-CLAUDE-1`). |
-| **Synthetic CLI & fixture runs** | `npm run demo`, `examples/example-store/`, and the README GIF | Deterministic local execution against real `Relate v1.0.1` with synthetic repositories and labels — never cited as live agent proof. |
+| **Synthetic CLI & fixture runs** | `npm run demo`, [`examples/example-store/`](examples/example-store/), and the README GIF | Deterministic local execution against real `Relate v1.0.1` with synthetic repositories and labels — never cited as live agent proof. |
 
 **Merged Local-Only Roadmap Baselines (`main`):**
 - **T1 (`doctor`):** [PR #15](https://github.com/mrdzyn/relatehandoff/pull/15) (`c9e3a46db8723928b37c2d639122934541ee7fcc`)
@@ -264,6 +292,7 @@ RelateHandoff strictly separates real workstation observations from repeatable s
 - **T4 (Adversarial reliability & `--no-optional-locks`):** [PR #21](https://github.com/mrdzyn/relatehandoff/pull/21) (`cdc73f95dbc243335a46e0e753c0e51ff8107c88`)
 - **T5 (DX, onboarding & `RH21-01`/`RH19-01`):** [PR #19](https://github.com/mrdzyn/relatehandoff/pull/19) (`4a58146706cb3ca74e48098f10634024fbd78244`)
 - **Demo Readiness (Runbook & capture checklists):** [PR #20](https://github.com/mrdzyn/relatehandoff/pull/20) (`dc6d80c0c3444f53d217f8376348e44f21265c60`)
+- **GitHub Showcase README:** [PR #22](https://github.com/mrdzyn/relatehandoff/pull/22) (`ed72cb1ccf040a9b21546f81245a3dbb9aedd656`)
 - **Hosted `RH-P5` (`cloud/`, OAuth, remote Workers):** **ON HOLD** per owner **LOCAL-ONLY FOR NOW** decision ([`docs/LOCAL-ONLY-ROADMAP.md`](docs/LOCAL-ONLY-ROADMAP.md)).
 
 ---

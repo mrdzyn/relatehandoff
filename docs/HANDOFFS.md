@@ -963,4 +963,40 @@ Finish exact-HEAD validation, verify the remote PR head before normal push, upda
 - Visual verification of the rendered Draft PR on GitHub, independent COMMENT-only audit, and explicit owner merge approval.
 - Native Linux and Windows validation remain `UNVERIFIED` on this macOS host; keep hosted `RH-P5` (`RH-P5-T1`–`T8`), publishing, deployment, video upload, and Devpost submission gated / ON HOLD.
 
+## Handoff: RH-LOCAL-SUBMISSION-1
+
+- **Task:** `tasks/RH-LOCAL-SUBMISSION-readme.md` (RH-LOCAL-SUBMISSION: Final Devpost README Compliance)
+- **From:** Antigravity (README hackathon compliance reconciliation & live Relate verification)
+- **To:** independent COMMENT-only reviewer and project owner (`mrdzyn`)
+- **Branch:** `docs/rh-local-submission-readme` (Draft PR from `main@ed72cb1ccf040a9b21546f81245a3dbb9aedd656`)
+
+### Verified evidence
+- Created bounded documentation task contract `tasks/RH-LOCAL-SUBMISSION-readme.md` and allowlisted `"tasks/RH-LOCAL-SUBMISSION-readme.md"` in `scripts/test_bootstrap.py` while keeping all existing allowlists and fail-closed assertions intact.
+- Reconciled `README.md` to exact hackathon requirements: Markdown H1 `# RelateHandoff` with tagline `"One Context. Every Agent."` and existing one-line pitch; renamed `Why It Matters` -> `## Use case` (preserving the comparison table and explaining key graph relationships); renamed `How It Works` -> `## How it uses Relate` with explicit `Mode: Directory.`, `Why this mode`, and `What the graph models` fields plus preserved technical/security boundaries; renamed `Quickstart` -> `## Setup and run`; added dedicated `## Where the data lives` pointing to `[examples/example-store/](examples/example-store/)` with read-only MCP retrieval guidance distinguishing synthetic fixtures from private live stores; and updated all affected anchor links (`#use-case`, `#how-it-uses-relate`, `#setup-and-run`, `#where-the-data-lives`).
+- Preserved existing animated GIF/PNG showcase (`assets/readme/relatehandoff-demo.{gif,png}`), both Mermaid diagrams, compatibility matrix (`macOS ARM64` `VERIFIED`, Linux/Windows `UNVERIFIED`), provenance notices, Apache-2.0 licensing, and all runtime code, tests, security boundaries, `examples/example-store/`, and hosted `RH-P5` hold status untouched.
+- Verified GitHub public visibility (`visibility: PUBLIC`, `isPrivate: false`), required `relate` topic (`relate`, `relate-neo4j-hackathon`), committed store integrity (`9` files, unchanged SHA-256 `5a9e73d6d9ecaa443cbcb9f96cd5fe6241856647b52b3f60411e7df7e752d666`), fresh cross-process read-only MCP retrieval (`PID 31923` and `PID 31927` returning `nodeCount: 10` and `RH-P1` data with only `read_cypher` + `get_schema`), and full `Setup and run` + canonical exact-HEAD validations (`doctor`, `npm run build`, `npm run test:security` 5/5, `RELATE_REQUIRE_CLI=1 npm test` 53/53 with 0 skipped, `npm run demo`, `resume`, `list`, `scripts/test_bootstrap.py`, `scripts/test_entrypoints.py`, `scripts/check_secret_tracking.py`, `scripts/validate_project_profile.py`, `scripts/validate.py`).
+
+### Remaining
+- Visual verification of rendered GitHub Draft PR README, independent COMMENT-only exact-HEAD audit, and explicit owner merge approval.
+- Native Linux and Windows validation remain `UNVERIFIED` on this macOS host; keep hosted `RH-P5`, package publishing, deployment, video upload, and Devpost submission gated without explicit owner approval.
+
+## Handoff: RH-LOCAL-SUBMISSION-2
+
+- **Task:** `tasks/RH-LOCAL-SUBMISSION-readme.md` (Draft PR #23 remediation for `M-1`, `L-1`, `L-2`, `L-3`, `I-1`, `I-2`)
+- **From:** Antigravity
+- **To:** Claude (focused COMMENT-only exact-HEAD re-audit) and project owner (`mrdzyn`)
+- **Branch:** `docs/rh-local-submission-readme` (normal corrective commit over `40dfcd0da9a0efc7a15e3e8c15e86ec730da233e`; no history rewrite or force-push)
+
+### Verified remediation
+- **M-1 (`tasks/RH-LOCAL-SUBMISSION-readme.md`):** Replaced the absolute workstation path with `(isolated git worktree on branch docs/rh-local-submission-readme)`. Owner explicitly accepted residual visibility in earlier PR commit `40dfcd0da9a0efc7a15e3e8c15e86ec730da233e`.
+- **L-1 (`README.md` — `Where the data lives`):** Clarified that `npm run generate:example` reproduces fixture content (10 nodes / 10 relationships) rather than byte-for-byte identity, and deletes/rewrites tracked store files (Parquet filenames and `manifest.json`), leaving the Git worktree dirty until restored.
+- **L-2 (`README.md` — `How it uses Relate` & `Where the data lives`):** Documented the exact relationship types present in `examples/example-store/` (`OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, `AT_COMMIT`) and clarified that single-handoff `RH-P1-EXAMPLE-1` contains no `SUPERSEDES` edge (`SUPERSEDES` is exercised in `npm run demo` and `test/lifecycle.test.mjs`).
+- **L-3 (`docs/STATUS.md` & `tasks/RH-LOCAL-SUBMISSION-readme.md`):** Recorded the Devpost submission as **`OWNER-CONFIRMED`** (confirmed by owner on `2026-12-03`, explicitly distinguished from independently verified evidence), kept integrated-`main` smoke check (`docs/DEMO-RUNBOOK.md` §7.1) and distribution license diligence open under `Next authorized action`, and aligned task checkboxes truthfully.
+- **I-1 (`README.md`, `docs/STATUS.md`, & `docs/RH-P3-SUBMISSION-DRAFT.md` verified):** Documented that RelateHandoff requires **no LLM API key** for core local CLI/Relate/MCP functionality (external AI coding agents use their own separately configured auth), and inspected `docs/RH-P3-SUBMISSION-DRAFT.md` disclosure without modifying any Devpost entry.
+- **I-2 (Store hash method):** Stated exact recursive sorted relative-path + file-bytes SHA-256 across all 9 files in `examples/example-store/` (`5a9e73d6d9ecaa443cbcb9f96cd5fe6241856647b52b3f60411e7df7e752d666`, verified unchanged before/after read-only MCP probes).
+
+### Remaining
+- Focused COMMENT-only exact-HEAD re-audit by Claude on the corrective commit and explicit owner merge authorization (keep PR #23 Draft until owner approves merge).
+- Open owner items: final integrated-`main` smoke check (`docs/DEMO-RUNBOOK.md` §7.1) and distribution license diligence; native Linux/Windows remain `UNVERIFIED`.
+
 <!-- HANDOFF_ENTRIES_END -->
