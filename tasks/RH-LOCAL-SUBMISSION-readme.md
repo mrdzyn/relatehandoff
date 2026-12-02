@@ -17,7 +17,7 @@ Following squash-merge of PR #22 (`RH-LOCAL-SHOWCASE`, `ed72cb1ccf040a9b21546f81
 - **UI design gate:** Not applicable (`capabilities.design=false`).
 
 ## Agent context and delegation (when applicable)
-- **Primary write owner:** Antigravity (isolated worktree `/Users/macjohn/relatehandoff-rehearsal/worktrees/rh-local-submission`)
+- **Primary write owner:** Antigravity (isolated git worktree on branch `docs/rh-local-submission-readme`)
 - **Subagent decision:** None (bounded documentation compliance task).
 - **Context budget:** Focused (`docs/AGENT-ORCHESTRATION.md`).
 
@@ -35,10 +35,11 @@ Following squash-merge of PR #22 (`RH-LOCAL-SHOWCASE`, `ed72cb1ccf040a9b21546f81
 
 ## Acceptance criteria
 - [x] `README.md` opens with Markdown H1 `# RelateHandoff`, retains tagline `"One Context. Every Agent."` and existing one-line pitch, and updates top navigation anchors cleanly.
-- [x] `Why It Matters` renamed to `## Use case` (preserving the comparison table and explaining graph relationships); `How It Works` renamed to `## How it uses Relate` with explicit `Mode`, `Why this mode`, and `What the graph models` bullets and preserved security boundaries; `Quickstart` renamed to `## Setup and run`.
-- [x] Dedicated `## Where the data lives` section specifies `` `examples/example-store/` `` with clickable relative repository link, distinguishes committed synthetic fixtures from private live stores, and documents read-only MCP retrieval across fresh processes.
-- [x] All existing animated GIF/PNG assets, Mermaid diagrams (`Architecture` and `Handoff Lifecycle`), compatibility table, provenance disclosures, and Apache-2.0 / Neo4j Labs notices preserved.
-- [x] GitHub public visibility & `relate` topic verified; genuine Relate data & fresh cross-process read-only MCP retrieval demonstrated on `examples/example-store/`; documented Setup & run commands and canonical validations pass at exact `HEAD`; rendered GitHub README visually inspected.
+- [x] `Why It Matters` renamed to `## Use case` (preserving the comparison table and explaining graph relationships); `How It Works` renamed to `## How it uses Relate` with explicit `Mode`, `Why this mode`, and `What the graph models` bullets, edge clarification (`L-2`), and preserved security boundaries; `Quickstart` renamed to `## Setup and run`.
+- [x] Dedicated `## Where the data lives` section specifies `` `examples/example-store/` `` with clickable relative repository link, states `npm run generate:example` is content-reproducible (not byte-for-byte, rewriting tracked files) (`L-1`), distinguishes committed synthetic fixtures from private live stores, and documents read-only MCP retrieval across fresh processes.
+- [x] `README.md` states RelateHandoff requires no LLM API key for core local functionality (`I-1`), preserves animated GIF/PNG assets, Mermaid diagrams (`Architecture` and `Handoff Lifecycle`), compatibility table, provenance disclosures, and Apache-2.0 / Neo4j Labs notices.
+- [x] GitHub public visibility & `relate` topic verified; genuine Relate data & fresh cross-process read-only MCP retrieval demonstrated on `examples/example-store/`; documented `Setup and run` commands and canonical validations pass at exact `HEAD`; GitHub Markdown HTML API & branch asset rendering inspected visually (`github.com` web UI pending final visual check).
+- [ ] Follow-up independent COMMENT-only exact-HEAD audit PASS on PR #23 corrective commit and explicit owner merge authorization (keep PR #23 Draft until owner approves merge).
 
 ## Required validation
 - `gh repo view mrdzyn/relatehandoff --json visibility,isPrivate,repositoryTopics,defaultBranchRef`

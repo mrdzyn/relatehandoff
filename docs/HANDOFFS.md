@@ -980,4 +980,23 @@ Finish exact-HEAD validation, verify the remote PR head before normal push, upda
 - Visual verification of rendered GitHub Draft PR README, independent COMMENT-only exact-HEAD audit, and explicit owner merge approval.
 - Native Linux and Windows validation remain `UNVERIFIED` on this macOS host; keep hosted `RH-P5`, package publishing, deployment, video upload, and Devpost submission gated without explicit owner approval.
 
+## Handoff: RH-LOCAL-SUBMISSION-2
+
+- **Task:** `tasks/RH-LOCAL-SUBMISSION-readme.md` (Draft PR #23 remediation for `M-1`, `L-1`, `L-2`, `L-3`, `I-1`, `I-2`)
+- **From:** Antigravity
+- **To:** Claude (focused COMMENT-only exact-HEAD re-audit) and project owner (`mrdzyn`)
+- **Branch:** `docs/rh-local-submission-readme` (normal corrective commit over `40dfcd0da9a0efc7a15e3e8c15e86ec730da233e`; no history rewrite or force-push)
+
+### Verified remediation
+- **M-1 (`tasks/RH-LOCAL-SUBMISSION-readme.md`):** Replaced the absolute workstation path with `(isolated git worktree on branch docs/rh-local-submission-readme)`. Owner explicitly accepted residual visibility in earlier PR commit `40dfcd0da9a0efc7a15e3e8c15e86ec730da233e`.
+- **L-1 (`README.md` — `Where the data lives`):** Clarified that `npm run generate:example` reproduces fixture content (10 nodes / 10 relationships) rather than byte-for-byte identity, and deletes/rewrites tracked store files (Parquet filenames and `manifest.json`), leaving the Git worktree dirty until restored.
+- **L-2 (`README.md` — `How it uses Relate` & `Where the data lives`):** Documented the exact relationship types present in `examples/example-store/` (`OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, `AT_COMMIT`) and clarified that single-handoff `RH-P1-EXAMPLE-1` contains no `SUPERSEDES` edge (`SUPERSEDES` is exercised in `npm run demo` and `test/lifecycle.test.mjs`).
+- **L-3 (`docs/STATUS.md` & `tasks/RH-LOCAL-SUBMISSION-readme.md`):** Recorded the Devpost submission as **`OWNER-CONFIRMED`** (confirmed by owner on `2026-12-03`, explicitly distinguished from independently verified evidence), kept integrated-`main` smoke check (`docs/DEMO-RUNBOOK.md` §7.1) and distribution license diligence open under `Next authorized action`, and aligned task checkboxes truthfully.
+- **I-1 (`README.md`, `docs/STATUS.md`, & `docs/RH-P3-SUBMISSION-DRAFT.md` verified):** Documented that RelateHandoff requires **no LLM API key** for core local CLI/Relate/MCP functionality (external AI coding agents use their own separately configured auth), and inspected `docs/RH-P3-SUBMISSION-DRAFT.md` disclosure without modifying any Devpost entry.
+- **I-2 (Store hash method):** Stated exact recursive sorted relative-path + file-bytes SHA-256 across all 9 files in `examples/example-store/` (`5a9e73d6d9ecaa443cbcb9f96cd5fe6241856647b52b3f60411e7df7e752d666`, verified unchanged before/after read-only MCP probes).
+
+### Remaining
+- Focused COMMENT-only exact-HEAD re-audit by Claude on the corrective commit and explicit owner merge authorization (keep PR #23 Draft until owner approves merge).
+- Open owner items: final integrated-`main` smoke check (`docs/DEMO-RUNBOOK.md` §7.1) and distribution license diligence; native Linux/Windows remain `UNVERIFIED`.
+
 <!-- HANDOFF_ENTRIES_END -->

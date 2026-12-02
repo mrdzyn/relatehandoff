@@ -56,6 +56,7 @@ When software work moves across sessions or AI coding assistants (such as Codex 
 - **Mode:** Directory.
 - **Why this mode:** Persistent local-first graph storage preserves agent handoffs, decisions, Git commits, and execution evidence across sessions and process restarts without requiring hosted database services.
 - **What the graph models:** Repository, Task, Handoff, Agent, Commit, Decision, Evidence, and Artifact relationships, including immutable SUPERSEDES links.
+  - Note: Committed fixture [`examples/example-store/`](examples/example-store/) contains one synthetic handoff (`RH-P1-EXAMPLE-1`) using `OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, and `AT_COMMIT` edges; immutable `SUPERSEDES` links are exercised by `npm run demo` and the automated test suite (`test/lifecycle.test.mjs`).
 
 **Technical design & security boundaries:**
 - **Persistent local directory store:** Stored locally on disk (`examples/example-store/` is the committed synthetic fixture) — zero hosted servers, accounts, or network dependencies.
@@ -126,7 +127,7 @@ flowchart TD
 
 ## Setup and run
 
-**Pinned baseline:** Node.js **24 LTS** (minimum `>= 20`, tested on `24 LTS` / `26.7.0`), Python **3.11+**, Git **2.30+**, npm `@relate/relate@1.0.1`, and separate **Relate CLI `v1.0.1`** (not installed by `npm ci` — get [official `v1.0.1` release artifacts](https://github.com/relatedb/relate/releases/tag/v1.0.1) and follow [Relate install docs](https://relatedb.ai/docs/get-started/install/)). Set `RELATE_BIN` if `relate` lives outside `PATH`.
+**Pinned baseline:** Node.js **24 LTS** (minimum `>= 20`, tested on `24 LTS` / `26.7.0`), Python **3.11+**, Git **2.30+**, npm `@relate/relate@1.0.1`, and separate **Relate CLI `v1.0.1`** (not installed by `npm ci` — get [official `v1.0.1` release artifacts](https://github.com/relatedb/relate/releases/tag/v1.0.1) and follow [Relate install docs](https://relatedb.ai/docs/get-started/install/)). Set `RELATE_BIN` if `relate` lives outside `PATH`. RelateHandoff requires **no LLM API key** for its core local CLI, Relate store, or read-only MCP server (external AI coding agents use their own separately configured authentication).
 
 ```bash
 git clone https://github.com/mrdzyn/relatehandoff.git
@@ -248,7 +249,7 @@ rm -rf "$TMP_CLONE"
 
 The committed persistent Relate directory store lives at **[`examples/example-store/`](examples/example-store/)** (`manifest.json`, Parquet `nodes/` and `relationships/` parts, WAL `wal/00000002.log`, and `.cypherlite/schema/schema.cypher`).
 
-- **Committed synthetic fixture only:** [`examples/example-store/`](examples/example-store/) is a sanitized, synthetic Relate `v1.0.1` directory store generated deterministically from [`examples/synthetic_handoff.json`](examples/synthetic_handoff.json) via `npm run generate:example` (handoff `RH-P1-EXAMPLE-1`, task `RH-P1`, `codex-writer -> claude-reviewer`).
+- **Committed synthetic fixture only:** [`examples/example-store/`](examples/example-store/) is a sanitized, synthetic Relate `v1.0.1` directory store whose content (handoff `RH-P1-EXAMPLE-1`, task `RH-P1`, `codex-writer -> claude-reviewer`, `10` nodes, and `10` relationships across `OWNS_TASK`, `HANDOFF_FOR`, `FROM_AGENT`, `TO_AGENT`, `TARGETS_HEAD`, `DECIDED`, `CITES`, `PROVEN_BY`, and `AT_COMMIT`) can be regenerated from [`examples/synthetic_handoff.json`](examples/synthetic_handoff.json) via `npm run generate:example`. Regeneration reproduces content rather than byte-identical output and deletes/rewrites tracked store files (changing Parquet filenames and `manifest.json`, leaving the Git worktree dirty until restored). Immutable `SUPERSEDES` edges are not present in this single-handoff fixture and are demonstrated in `npm run demo` and `test/lifecycle.test.mjs`.
 - **Retrieve via read-only MCP across fresh processes:** Judges can inspect the saved graph across independent read-only `relate serve --mcp stdio --database examples/example-store --read-only` processes without mutating any file on disk:
 
 ```bash
