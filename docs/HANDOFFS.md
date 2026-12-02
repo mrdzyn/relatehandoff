@@ -963,4 +963,21 @@ Finish exact-HEAD validation, verify the remote PR head before normal push, upda
 - Visual verification of the rendered Draft PR on GitHub, independent COMMENT-only audit, and explicit owner merge approval.
 - Native Linux and Windows validation remain `UNVERIFIED` on this macOS host; keep hosted `RH-P5` (`RH-P5-T1`–`T8`), publishing, deployment, video upload, and Devpost submission gated / ON HOLD.
 
+## Handoff: RH-LOCAL-SUBMISSION-1
+
+- **Task:** `tasks/RH-LOCAL-SUBMISSION-readme.md` (RH-LOCAL-SUBMISSION: Final Devpost README Compliance)
+- **From:** Antigravity (README hackathon compliance reconciliation & live Relate verification)
+- **To:** independent COMMENT-only reviewer and project owner (`mrdzyn`)
+- **Branch:** `docs/rh-local-submission-readme` (Draft PR from `main@ed72cb1ccf040a9b21546f81245a3dbb9aedd656`)
+
+### Verified evidence
+- Created bounded documentation task contract `tasks/RH-LOCAL-SUBMISSION-readme.md` and allowlisted `"tasks/RH-LOCAL-SUBMISSION-readme.md"` in `scripts/test_bootstrap.py` while keeping all existing allowlists and fail-closed assertions intact.
+- Reconciled `README.md` to exact hackathon requirements: Markdown H1 `# RelateHandoff` with tagline `"One Context. Every Agent."` and existing one-line pitch; renamed `Why It Matters` -> `## Use case` (preserving the comparison table and explaining key graph relationships); renamed `How It Works` -> `## How it uses Relate` with explicit `Mode: Directory.`, `Why this mode`, and `What the graph models` fields plus preserved technical/security boundaries; renamed `Quickstart` -> `## Setup and run`; added dedicated `## Where the data lives` pointing to `[examples/example-store/](examples/example-store/)` with read-only MCP retrieval guidance distinguishing synthetic fixtures from private live stores; and updated all affected anchor links (`#use-case`, `#how-it-uses-relate`, `#setup-and-run`, `#where-the-data-lives`).
+- Preserved existing animated GIF/PNG showcase (`assets/readme/relatehandoff-demo.{gif,png}`), both Mermaid diagrams, compatibility matrix (`macOS ARM64` `VERIFIED`, Linux/Windows `UNVERIFIED`), provenance notices, Apache-2.0 licensing, and all runtime code, tests, security boundaries, `examples/example-store/`, and hosted `RH-P5` hold status untouched.
+- Verified GitHub public visibility (`visibility: PUBLIC`, `isPrivate: false`), required `relate` topic (`relate`, `relate-neo4j-hackathon`), committed store integrity (`9` files, unchanged SHA-256 `5a9e73d6d9ecaa443cbcb9f96cd5fe6241856647b52b3f60411e7df7e752d666`), fresh cross-process read-only MCP retrieval (`PID 31923` and `PID 31927` returning `nodeCount: 10` and `RH-P1` data with only `read_cypher` + `get_schema`), and full `Setup and run` + canonical exact-HEAD validations (`doctor`, `npm run build`, `npm run test:security` 5/5, `RELATE_REQUIRE_CLI=1 npm test` 53/53 with 0 skipped, `npm run demo`, `resume`, `list`, `scripts/test_bootstrap.py`, `scripts/test_entrypoints.py`, `scripts/check_secret_tracking.py`, `scripts/validate_project_profile.py`, `scripts/validate.py`).
+
+### Remaining
+- Visual verification of rendered GitHub Draft PR README, independent COMMENT-only exact-HEAD audit, and explicit owner merge approval.
+- Native Linux and Windows validation remain `UNVERIFIED` on this macOS host; keep hosted `RH-P5`, package publishing, deployment, video upload, and Devpost submission gated without explicit owner approval.
+
 <!-- HANDOFF_ENTRIES_END -->
